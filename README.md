@@ -1,10 +1,9 @@
 
-# Industrial-Text-Embedding-Pipeline
+# industrial-text-embedding-pipeline
 
 Pipeline educacional para vetorização de texto e busca semântica aplicado ao domínio de manutenção industrial.
 
 O projeto explora diferentes estratégias de representação vetorial (Word2Vec e Sentence Transformers), além de fornecer uma implementação prática de busca semântica com visualização do espaço de embeddings.
-
 
 ## Objetivo
 
@@ -14,12 +13,9 @@ Demonstrar como transformar texto em vetores numéricos e utilizar esses vetores
 - realizar busca baseada em significado (semantic search)
 - visualizar o espaço vetorial de sentenças
 
-
 ## Arquitetura do Projeto
 
 ```
-
-.
 ├── sentences.py             # Base de dados textual (domínio industrial)
 ├── utils.py                 # Funções auxiliares (visualização PCA)
 ├── word2vec_demo.py         # Treinamento local de Word2Vec
@@ -28,7 +24,6 @@ Demonstrar como transformar texto em vetores numéricos e utilizar esses vetores
 ├── requirements.txt
 
 ````
-
 
 ## Técnicas abordadas
 
@@ -59,56 +54,32 @@ Demonstrar como transformar texto em vetores numéricos e utilizar esses vetores
         python semantic_search.py
         ```
 
-***
-
 ## Visualização
 
 O projeto inclui projeção de embeddings via PCA:
 
-*   Redução de dimensão: 384 → 2
-*   Query destacada visualmente
-*   Vizualização de vizinhança semântica
+- Redução de dimensão: 384 → 2
+- Query destacada visualmente
+- Vizualização de vizinhança semântica
 
-***
-
-## ⚙️ Instalação
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate  # Windows
-pip install -r requirements.txt
-```
-
-***
-
-## ⚠️ Observações
-
-*   O pacote `sentence-transformers` fará download automático do modelo na primeira execução.
-*   O arquivo `sentence_embeddings.npy` é utilizado para:
-    *   reduzir custo computacional
-    *   acelerar experimentos iterativos
-
-***
-
-## 🧠 Conceitos Importantes
+## Conceitos Importantes
 
 ### Espaço Vetorial Semântico
 
 Cada sentença é mapeada para um vetor:
-
-    f: texto → ℝⁿ
+```
+f: texto → ℝⁿ
+```
 
 Onde proximidade geométrica implica similaridade semântica.
 
-***
 
 ### Similaridade de Cosseno
-
-    sim(a, b) = (a · b) / (||a|| ||b||)
+```
+sim(a, b) = (a · b) / (||a|| ||b||)
+```
 
 Mede o alinhamento angular entre vetores.
-
-***
 
 ### Trade-offs das abordagens
 
@@ -118,24 +89,21 @@ Mede o alinhamento angular entre vetores.
 | Sentence Transformers | Alta qualidade semântica | Mais pesado                       |
 | PCA                   | Simples                  | Não preserva estrutura não-linear |
 
-***
-
-## 🏭 Domínio
+## Domínio
 
 Todas as frases foram construídas com consistência em:
 
-*   manutenção preditiva
-*   detecção de anomalias
-*   monitoramento industrial
-*   falhas em equipamentos
-
-***
+- manutenção preditiva
+- detecção de anomalias
+- monitoramento industrial
+- falhas em equipamentos
 
 ## Caso prático
 
 Consulta:
-
-    "exceeded acceptable threshold"
+```
+"exceeded acceptable threshold"
+```
 
 Pipeline:
 
